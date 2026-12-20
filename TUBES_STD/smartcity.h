@@ -29,6 +29,7 @@ bool isEmptyPetugas(ListPetugas L);
 adrPetugas alokasiPetugas(infotypePetugas x);
 void insertLastPetugas(ListPetugas &L, adrPetugas P);
 adrPetugas findPetugas(ListPetugas L, string id);
+bool deletePetugas(ListPetugas &L, string id);
 void printInfoPetugas(adrPetugas P);
 void showAllPetugas(ListPetugas L);
 
@@ -56,6 +57,7 @@ bool isEmptyFasilitas(ListFasilitas L);
 adrFasilitas alokasiFasilitas(infotypeFasilitas x);
 void insertFirstFasilitas(ListFasilitas &L, adrFasilitas P);
 adrFasilitas findFasilitas(ListFasilitas L, string id);
+bool deleteFasilitas(ListFasilitas &L, string id);
 void printInfoFasilitas(adrFasilitas P);
 void showAllFasilitas(ListFasilitas L);
 
@@ -76,6 +78,9 @@ bool isEmptyRelasi(ListRelasi L);
 adrRelasi alokasiRelasi(adrPetugas P, adrFasilitas F);
 void insertFirstRelasi(ListRelasi &L, adrRelasi R);
 adrRelasi findRelasi(ListRelasi L, adrPetugas P, adrFasilitas F);
+bool deleteRelasi(ListRelasi &L, adrPetugas P, adrFasilitas F);
+int deleteRelasiByPetugas(ListRelasi &L, adrPetugas P);
+int deleteRelasiByFasilitas(ListRelasi &L, adrFasilitas F);
 int countFasilitasDariPetugas(ListRelasi L, adrPetugas P);
 void showFasilitasDariPetugas(ListRelasi L, adrPetugas P);
 void showPetugasBesertaFasilitas(ListPetugas LP, ListRelasi LR);
@@ -89,6 +94,7 @@ void menuLihatData(ListPetugas LP, ListFasilitas LF);
 void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
 void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR);
 void menuTampilPenugasan(ListPetugas LP, ListRelasi LR);
+void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
 
 #endif

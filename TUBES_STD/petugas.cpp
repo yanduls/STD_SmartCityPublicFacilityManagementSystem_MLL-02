@@ -36,6 +36,30 @@ adrPetugas findPetugas(ListPetugas L, string id) {
     return P;
 }
 
+bool deletePetugas(ListPetugas &L, string id) {
+    adrPetugas P = findPetugas(L, id);
+    if (P == NULL) {
+        return false;
+    }
+
+    if (P == L.first && P == L.last) {
+        L.first = NULL;
+        L.last = NULL;
+    } else if (P == L.first) {
+        L.first = P->next;
+        L.first->prev = NULL;
+    } else if (P == L.last) {
+        L.last = P->prev;
+        L.last->next = NULL;
+    } else {
+        P->prev->next = P->next;
+        P->next->prev = P->prev;
+    }
+
+    delete P;
+    return true;
+}
+
 void printInfoPetugas(adrPetugas P) {
     cout << "[" << P->info.idPetugas << "] " << P->info.nama
          << " - Divisi " << P->info.divisi << endl;

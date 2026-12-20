@@ -29,6 +29,79 @@ adrRelasi findRelasi(ListRelasi L, adrPetugas P, adrFasilitas F) {
     return R;
 }
 
+bool deleteRelasi(ListRelasi &L, adrPetugas P, adrFasilitas F) {
+    adrRelasi prev = NULL;
+    adrRelasi R = L.first;
+
+    while (R != NULL && !(R->petugas == P && R->fasilitas == F)) {
+        prev = R;
+        R = R->next;
+    }
+
+    if (R == NULL) {
+        return false;
+    }
+
+    if (prev == NULL) {
+        L.first = R->next;
+    } else {
+        prev->next = R->next;
+    }
+
+    delete R;
+    return true;
+}
+
+int deleteRelasiByPetugas(ListRelasi &L, adrPetugas P) {
+    int jumlah = 0;
+    adrRelasi prev = NULL;
+    adrRelasi R = L.first;
+
+    while (R != NULL) {
+        if (R->petugas == P) {
+            adrRelasi hapus = R;
+            if (prev == NULL) {
+                L.first = R->next;
+                R = L.first;
+            } else {
+                prev->next = R->next;
+                R = prev->next;
+            }
+            delete hapus;
+            jumlah++;
+        } else {
+            prev = R;
+            R = R->next;
+        }
+    }
+    return jumlah;
+}
+
+int deleteRelasiByFasilitas(ListRelasi &L, adrFasilitas F) {
+    int jumlah = 0;
+    adrRelasi prev = NULL;
+    adrRelasi R = L.first;
+
+    while (R != NULL) {
+        if (R->fasilitas == F) {
+            adrRelasi hapus = R;
+            if (prev == NULL) {
+                L.first = R->next;
+                R = L.first;
+            } else {
+                prev->next = R->next;
+                R = prev->next;
+            }
+            delete hapus;
+            jumlah++;
+        } else {
+            prev = R;
+            R = R->next;
+        }
+    }
+    return jumlah;
+}
+
 int countFasilitasDariPetugas(ListRelasi L, adrPetugas P) {
     int jumlah = 0;
     adrRelasi R = L.first;

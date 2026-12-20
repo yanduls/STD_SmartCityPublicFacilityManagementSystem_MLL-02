@@ -61,6 +61,7 @@ void tampilMenu() {
     cout << "3. Cari Data & Cek Relasi" << endl;
     cout << "4. Tugaskan Petugas ke Fasilitas" << endl;
     cout << "5. Tampilkan Petugas beserta Fasilitasnya" << endl;
+    cout << "6. Hapus Data / Relasi" << endl;
     cout << "0. Keluar" << endl;
     cout << "=====================================================" << endl;
 }
@@ -199,6 +200,81 @@ void menuTampilPenugasan(ListPetugas LP, ListRelasi LR) {
     showPetugasBesertaFasilitas(LP, LR);
 }
 
+void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
+    cout << "\n--- HAPUS DATA / RELASI ---" << endl;
+    cout << "1. Hapus Relasi Penugasan" << endl;
+    cout << "2. Hapus Petugas (beserta semua relasinya)" << endl;
+    cout << "3. Hapus Fasilitas (beserta semua relasinya)" << endl;
+    int pilihan = inputAngka("Pilih yang dihapus: ");
+
+    if (pilihan == 1) {
+        if (isEmptyRelasi(LR)) {
+            cout << "Belum ada data relasi penugasan." << endl;
+        } else {
+            cout << "Daftar Petugas:" << endl;
+            showAllPetugas(LP);
+            cout << "\nDaftar Fasilitas:" << endl;
+            showAllFasilitas(LF);
+            cout << endl;
+
+            adrPetugas P = findPetugas(LP, inputTeks("ID Petugas    : "));
+            adrFasilitas F = findFasilitas(LF, inputTeks("ID Fasilitas  : "));
+            if (P == NULL) {
+                cout << "Gagal: petugas tidak ditemukan." << endl;
+            } else if (F == NULL) {
+                cout << "Gagal: fasilitas tidak ditemukan." << endl;
+            } else if (deleteRelasi(LR, P, F)) {
+                cout << "Berhasil: penugasan " << P->info.nama << " pada "
+                     << F->info.nama << " telah dihapus." << endl;
+            } else {
+                cout << "Gagal: relasi antara keduanya tidak ditemukan." << endl;
+            }
+        }
+    } else if (pilihan == 2) {
+        if (isEmptyPetugas(LP)) {
+            cout << "Belum ada data petugas." << endl;
+        } else {
+            cout << "Daftar Petugas:" << endl;
+            showAllPetugas(LP);
+            cout << endl;
+
+            string id = inputTeks("ID Petugas    : ");
+            adrPetugas P = findPetugas(LP, id);
+            if (P == NULL) {
+                cout << "Gagal: petugas tidak ditemukan." << endl;
+            } else {
+                string nama = P->info.nama;
+                int terhapus = deleteRelasiByPetugas(LR, P);
+                deletePetugas(LP, id);
+                cout << "Berhasil: petugas " << nama << " dihapus ("
+                     << terhapus << " relasi ikut dihapus)." << endl;
+            }
+        }
+    } else if (pilihan == 3) {
+        if (isEmptyFasilitas(LF)) {
+            cout << "Belum ada data fasilitas." << endl;
+        } else {
+            cout << "Daftar Fasilitas:" << endl;
+            showAllFasilitas(LF);
+            cout << endl;
+
+            string id = inputTeks("ID Fasilitas  : ");
+            adrFasilitas F = findFasilitas(LF, id);
+            if (F == NULL) {
+                cout << "Gagal: fasilitas tidak ditemukan." << endl;
+            } else {
+                string nama = F->info.nama;
+                int terhapus = deleteRelasiByFasilitas(LR, F);
+                deleteFasilitas(LF, id);
+                cout << "Berhasil: fasilitas " << nama << " dihapus ("
+                     << terhapus << " relasi ikut dihapus)." << endl;
+            }
+        }
+    } else {
+        cout << "Pilihan tidak valid." << endl;
+    }
+}
+
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
     if (pilihan == 1) {
         menuTambahData(LP, LF);
@@ -210,6 +286,8 @@ void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR)
         menuPenugasan(LP, LF, LR);
     } else if (pilihan == 5) {
         menuTampilPenugasan(LP, LR);
+    } else if (pilihan == 6) {
+        menuHapusData(LP, LF, LR);
     } else if (pilihan == 0) {
         cout << "Terima kasih, program selesai." << endl;
     } else {

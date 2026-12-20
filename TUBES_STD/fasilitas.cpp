@@ -28,6 +28,29 @@ adrFasilitas findFasilitas(ListFasilitas L, string id) {
     return P;
 }
 
+bool deleteFasilitas(ListFasilitas &L, string id) {
+    adrFasilitas prev = NULL;
+    adrFasilitas P = L.first;
+
+    while (P != NULL && P->info.idFasilitas != id) {
+        prev = P;
+        P = P->next;
+    }
+
+    if (P == NULL) {
+        return false;
+    }
+
+    if (prev == NULL) {
+        L.first = P->next;
+    } else {
+        prev->next = P->next;
+    }
+
+    delete P;
+    return true;
+}
+
 void printInfoFasilitas(adrFasilitas P) {
     cout << "[" << P->info.idFasilitas << "] " << P->info.nama
          << " (" << P->info.jenis << ") - " << P->info.lokasi
