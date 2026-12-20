@@ -33,14 +33,11 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="fasilitas.cpp" />
-		<Unit filename="fasilitas.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="menu.cpp" />
-		<Unit filename="menu.h" />
 		<Unit filename="petugas.cpp" />
-		<Unit filename="petugas.h" />
 		<Unit filename="relasi.cpp" />
-		<Unit filename="relasi.h" />
+		<Unit filename="smartcity.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>
