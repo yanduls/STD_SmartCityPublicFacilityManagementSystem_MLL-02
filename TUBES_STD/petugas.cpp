@@ -1,4 +1,4 @@
-#include "petugas.h"
+#include "smartcity.h"
 
 void createListPetugas(ListPetugas &L) {
     L.first = NULL;
