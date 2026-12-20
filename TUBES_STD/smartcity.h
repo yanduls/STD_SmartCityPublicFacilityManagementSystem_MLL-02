@@ -95,6 +95,7 @@ void tampilMenu();
 void menuTambahData(ListPetugas &LP, ListFasilitas &LF);
 void menuLihatData(ListPetugas LP, ListFasilitas LF);
 void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
+void menuUbahData(ListPetugas &LP, ListFasilitas &LF);
 void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR);
 void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
 void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);

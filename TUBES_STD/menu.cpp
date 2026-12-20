@@ -59,9 +59,10 @@ void tampilMenu() {
     cout << "1. Tambah Data (Petugas / Fasilitas)" << endl;
     cout << "2. Lihat Semua Data (Petugas / Fasilitas)" << endl;
     cout << "3. Cari Data & Cek Relasi" << endl;
-    cout << "4. Tugaskan Petugas ke Fasilitas" << endl;
-    cout << "5. Tampilkan Relasi (Petugas <-> Fasilitas)" << endl;
-    cout << "6. Hapus Data / Relasi" << endl;
+    cout << "4. Ubah Data (Petugas / Fasilitas)" << endl;
+    cout << "5. Tugaskan Petugas ke Fasilitas" << endl;
+    cout << "6. Tampilkan Relasi (Petugas <-> Fasilitas)" << endl;
+    cout << "7. Hapus Data / Relasi" << endl;
     cout << "0. Keluar" << endl;
     cout << "=====================================================" << endl;
 }
@@ -160,6 +161,95 @@ void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
         } else {
             cout << "Belum terhubung: " << P->info.nama << " belum ditugaskan ke "
                  << F->info.nama << "." << endl;
+        }
+    } else {
+        cout << "Pilihan tidak valid." << endl;
+    }
+}
+
+void menuUbahData(ListPetugas &LP, ListFasilitas &LF) {
+    cout << "\n--- UBAH DATA ---" << endl;
+    cout << "1. Ubah Data Petugas" << endl;
+    cout << "2. Ubah Data / Kondisi Fasilitas" << endl;
+    int pilihan = inputAngka("Pilih jenis data: ");
+
+    if (pilihan == 1) {
+        if (isEmptyPetugas(LP)) {
+            cout << "Belum ada data petugas." << endl;
+        } else {
+            cout << "Daftar Petugas:" << endl;
+            showAllPetugas(LP);
+            cout << endl;
+
+            adrPetugas P = findPetugas(LP, inputTeks("ID Petugas    : "));
+            if (P == NULL) {
+                cout << "Gagal: petugas tidak ditemukan." << endl;
+            } else {
+                cout << "Data saat ini: ";
+                printInfoPetugas(P);
+                cout << "1. Ubah Nama" << endl;
+                cout << "2. Ubah Divisi" << endl;
+                cout << "3. Ubah Nama dan Divisi" << endl;
+                int ubah = inputAngka("Pilih bagian yang diubah: ");
+
+                if (ubah == 1) {
+                    P->info.nama = inputTeks("Nama baru     : ");
+                    cout << "Berhasil: nama petugas diperbarui." << endl;
+                } else if (ubah == 2) {
+                    P->info.divisi = inputTeks("Divisi baru   : ");
+                    cout << "Berhasil: divisi petugas diperbarui." << endl;
+                } else if (ubah == 3) {
+                    P->info.nama = inputTeks("Nama baru     : ");
+                    P->info.divisi = inputTeks("Divisi baru   : ");
+                    cout << "Berhasil: data petugas diperbarui." << endl;
+                } else {
+                    cout << "Pilihan tidak valid." << endl;
+                }
+            }
+        }
+    } else if (pilihan == 2) {
+        if (isEmptyFasilitas(LF)) {
+            cout << "Belum ada data fasilitas." << endl;
+        } else {
+            cout << "Daftar Fasilitas:" << endl;
+            showAllFasilitas(LF);
+            cout << endl;
+
+            adrFasilitas F = findFasilitas(LF, inputTeks("ID Fasilitas  : "));
+            if (F == NULL) {
+                cout << "Gagal: fasilitas tidak ditemukan." << endl;
+            } else {
+                cout << "Data saat ini: ";
+                printInfoFasilitas(F);
+                cout << "1. Ubah Kondisi" << endl;
+                cout << "2. Ubah Nama" << endl;
+                cout << "3. Ubah Jenis" << endl;
+                cout << "4. Ubah Lokasi" << endl;
+                cout << "5. Ubah Semua Data" << endl;
+                int ubah = inputAngka("Pilih bagian yang diubah: ");
+
+                if (ubah == 1) {
+                    F->info.kondisi = inputKondisi();
+                    cout << "Berhasil: kondisi fasilitas diperbarui." << endl;
+                } else if (ubah == 2) {
+                    F->info.nama = inputTeks("Nama baru     : ");
+                    cout << "Berhasil: nama fasilitas diperbarui." << endl;
+                } else if (ubah == 3) {
+                    F->info.jenis = inputTeks("Jenis baru    : ");
+                    cout << "Berhasil: jenis fasilitas diperbarui." << endl;
+                } else if (ubah == 4) {
+                    F->info.lokasi = inputTeks("Lokasi baru   : ");
+                    cout << "Berhasil: lokasi fasilitas diperbarui." << endl;
+                } else if (ubah == 5) {
+                    F->info.nama = inputTeks("Nama baru     : ");
+                    F->info.jenis = inputTeks("Jenis baru    : ");
+                    F->info.lokasi = inputTeks("Lokasi baru   : ");
+                    F->info.kondisi = inputKondisi();
+                    cout << "Berhasil: data fasilitas diperbarui." << endl;
+                } else {
+                    cout << "Pilihan tidak valid." << endl;
+                }
+            }
         }
     } else {
         cout << "Pilihan tidak valid." << endl;
@@ -325,10 +415,12 @@ void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR)
     } else if (pilihan == 3) {
         menuCariData(LP, LF, LR);
     } else if (pilihan == 4) {
-        menuPenugasan(LP, LF, LR);
+        menuUbahData(LP, LF);
     } else if (pilihan == 5) {
-        menuTampilPenugasan(LP, LF, LR);
+        menuPenugasan(LP, LF, LR);
     } else if (pilihan == 6) {
+        menuTampilPenugasan(LP, LF, LR);
+    } else if (pilihan == 7) {
         menuHapusData(LP, LF, LR);
     } else if (pilihan == 0) {
         cout << "Terima kasih, program selesai." << endl;
