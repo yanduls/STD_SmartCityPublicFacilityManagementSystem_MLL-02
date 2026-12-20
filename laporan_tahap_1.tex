@@ -1,0 +1,244 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[indonesian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[top=3cm,bottom=3cm,left=4cm,right=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\titleformat{\section}[block]{\normalfont\bfseries\fontsize{14}{16}\selectfont}{\thesection.}{0.8em}{}
+\titleformat{\subsection}[block]{\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}[block]{\normalfont\itshape\fontsize{12}{14}\selectfont}{\thesubsubsection.}{0.5em}{}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\fontsize{16}{18}\bfseries LAPORAN TUGAS BESAR STRUKTUR DATA - TAHAP 1\par}
+    \vspace{0.8cm}
+    {\fontsize{14}{16}\bfseries SISTEM MANAJEMEN FASILITAS PUBLIK KOTA CERDAS\\(SMART CITY PUBLIC FACILITY MANAGEMENT SYSTEM)\\BERBASIS MULTI LINKED LIST \& BINARY SEARCH TREE\par}
+    
+    \vspace{2.5cm}
+    \vspace{1.5cm}
+    
+    {\fontsize{12}{14}\selectfont Disusun Oleh:\par}
+    \vspace{0.5cm}
+    \begin{tabular}{ll}
+        \textbf{Faizul 'Afiat}            & (NIM: 103012400356) \\
+        \textbf{Muhammad Alfian Nurhakim} & (NIM: 103012400377) \\
+    \end{tabular}
+    
+    \vspace{2cm}
+    {\fontsize{12}{14}\selectfont 
+    \textbf{Kelas / Kelompok:} [IF-46-XX / MLL-02]\\[0.2cm]
+    \textbf{Dosen Pengampu:} [Nama Dosen Pengampu, Gelar]\\[0.2cm]
+    \textbf{Asisten Praktikum:} [Nama Asisten Praktikum]\par}
+    
+    \vfill
+    {\fontsize{14}{16}\bfseries 
+    PROGRAM STUDI S1 INFORMATIKA\\
+    FAKULTAS INFORMATIKA\\
+    UNIVERSITAS TELKOM\\
+    2026\par}
+\end{titlepage}
+
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{BAB I: LATAR BELAKANG}
+
+\subsection{Gambaran Umum}
+Dalam era digitalisasi dan transformasi menuju \textit{Smart City} (Kota Cerdas), pengelolaan sarana dan prasarana publik seperti taman kota, halte transportasi, penerangan jalan umum, dan fasilitas sanitasi menjadi aspek fundamental dalam menjaga kualitas hidup warga kota. Pertumbuhan aset fasilitas yang pesat memerlukan sistem pencatatan, pemantauan kondisi kelayakan, serta alokasi petugas pemeliharaan yang terkoordinasi secara efektif dan terotomasi.
+
+\subsection{Urgensi dan Manfaat Sistem}
+Pengelolaan fasilitas publik secara konvensional atau semi-otomatis tanpa relasi entitas yang terstruktur rentan terhadap beberapa kendala operasional, antara lain:
+\begin{enumerate}[label=\alph*.]
+    \item Tumpang tindih (\textit{redundancy}) dalam pembagian tugas perawatan fasilitas antarpetugas di lapangan.
+    \item Lambatnya pelacakan kondisi kerusakan fasilitas publik ketika warga melaporkan gangguan.
+    \item Sulitnya melakukan evaluasi beban kerja penugasan (\textit{workload}) dari masing-masing petugas lapangan secara terukur.
+\end{enumerate}
+Oleh karena itu, dikembangkan \textbf{Smart City Public Facility Management System} sebagai aplikasi sistem informasi manajemen fasilitas publik berbasis struktur data dinamis di memori, menjamin integritas hubungan antar-entitas petugas dan fasilitas secara langsung (\textit{real-time}).
+
+\subsection{Batasan Masalah}
+Pada pengembangan Tahap 1 ini, batasan sistem difokuskan pada:
+\begin{enumerate}[label=\alph*.]
+    \item Manajemen data entitas Petugas Lapangan (\textit{Parent}).
+    \item Manajemen data entitas Fasilitas Publik (\textit{Child}).
+    \item Manajemen Relasi Penugasan antar-entitas dengan kardinalitas \textit{Many-to-Many} ($N:M$).
+    \item Perencanaan struktur data pendukung berupa \textit{Binary Search Tree} (BST) untuk optimasi pencarian dan pengurutan data fasilitas yang akan diimplementasikan pada tahap selanjutnya.
+\end{enumerate}
+
+\section{BAB II: ANALISIS MASALAH}
+
+\subsection{Identifikasi Permasalahan}
+Berdasarkan domain permasalahan manajemen fasilitas kota, ditemukan pola relasi antar-data sebagai berikut:
+\begin{enumerate}
+    \item Satu petugas dapat ditugaskan untuk merawat dan memantau lebih dari satu fasilitas publik.
+    \item Suatu fasilitas publik yang berukuran besar atau memiliki tingkat kerusakan tinggi dapat ditangani oleh lebih dari satu petugas dari divisi berbeda (misalnya: Divisi Kelistrikan dan Divisi Pertamanan).
+    \item Karakteristik tersebut membentuk relasi \textbf{Many-to-Many} ($N:M$).
+    \item Pencarian fasilitas pada linear linked list memiliki kompleksitas waktu $\mathcal{O}(N)$. Seiring bertambahnya ratusan fasilitas kota, proses verifikasi ID saat input relasi maupun pelaporan data fasilitas menjadi \textit{bottleneck} performa.
+\end{enumerate}
+
+\subsection{Analisis Kebutuhan Fungsional}
+Sistem yang dirancang harus memenuhi kebutuhan fungsional berikut:
+\begin{enumerate}[label=\arabic*.]
+    \item Menambahkan data petugas baru dan fasilitas publik baru tanpa duplikasi identitas (\textit{unique identifier}).
+    \item Menghubungkan petugas dengan fasilitas publik yang ditanganinya (alokasi tugas penugasan).
+    \item Menampilkan data relasi secara komprehensif:
+    \begin{itemize}
+        \item Seluruh petugas beserta daftar fasilitas yang menjadi tanggung jawabnya.
+        \item Jumlah fasilitas yang ditangani oleh tiap petugas.
+        \item Fasilitas spesifik beserta daftar petugas yang bertanggung jawab merawatnya.
+    \end{itemize}
+    \item Melakukan pencarian data secara efisien berdasarkan kunci identitas unik (	exttt{idFasilitas} dan 	exttt{idPetugas}).
+\end{enumerate}
+
+\subsection{Analisis Kompleksitas \& Kebutuhan Struktur Data}
+\begin{enumerate}
+    \item \textbf{Multi Linked List (MLL) Tipe 2 (Relasi Mandiri)}:\\
+    Model ini sangat ideal untuk relasi $N:M$ karena memisahkan simpul (\textit{node}) data murni dengan simpul penugasan (relasi). Dengan demikian, tidak terjadi duplikasi elemen utama saat satu fasilitas dirawat oleh banyak petugas.
+    
+    \item \textbf{Kebutuhan Binary Search Tree (BST)}:\\
+    Pencarian pada \textit{singly linked list} memiliki kompleksitas waktu terburuk $\mathcal{O}(N)$. Ketentuan tugas besar mensyaratkan integrasi struktur data hierarkis (\textit{Tree}). Oleh sebab itu, BST dirancang sebagai struktur indeks sekunder (\textit{index tree}) untuk pencarian fasilitas publik berdasarkan 	exttt{idFasilitas} atau pengurutan fasilitas berdasarkan kondisi/kategori, sehingga mereduksi kompleksitas rata-rata pencarian menjadi $\mathcal{O}(\log N)$.
+\end{enumerate}
+
+\section{BAB III: PERENCANAAN SOLUSI}
+
+\subsection{Desain Arsitektur Struktur Data}
+Sistem mengombinasikan dua arsitektur struktur data utama:
+\begin{enumerate}
+    \item \textbf{Multi Linked List (MLL-02)}: Sebagai \textit{storage core} yang merepresentasikan entitas utama dan relasi operasional penugasan.
+    \item \textbf{Binary Search Tree (BST)}: Sebagai \textit{index engine} untuk mempercepat pencarian data fasilitas publik dan penyajian katalog data terurut (\textit{in-order traversal}).
+\end{enumerate}
+
+\subsection{Skema Multi Linked List (MLL-02)}
+Struktur MLL yang digunakan mengacu pada model \textit{List of List with Relation}:
+\begin{itemize}
+    \item \textbf{Parent List (	exttt{ListPetugas})}:
+    \begin{itemize}
+        \item Tipe: \textit{Doubly Linked List with First and Last pointer}.
+        \item Aturan Penambahan: 	exttt{Insert Last}.
+        \item Atribut Info: 	exttt{idPetugas}, 	exttt{nama}, 	exttt{divisi}.
+    \end{itemize}
+    \item \textbf{Child List (	exttt{ListFasilitas})}:
+    \begin{itemize}
+        \item Tipe: \textit{Singly Linked List with First pointer}.
+        \item Aturan Penambahan: 	exttt{Insert First}.
+        \item Atribut Info: 	exttt{idFasilitas}, 	exttt{nama}, 	exttt{jenis}, 	exttt{lokasi}, 	exttt{kondisi} (\textit{Baik / Rusak Ringan / Rusak Berat}).
+    \end{itemize}
+    \item \textbf{Relation List (	exttt{ListRelasi})}:
+    \begin{itemize}
+        \item Tipe: \textit{Singly Linked List with First pointer}.
+        \item Aturan Penambahan: 	exttt{Insert First}.
+        \item Setiap elemen relasi menyimpan pointer 	exttt{petugas} (menunjuk elemen pada 	exttt{ListPetugas}) dan pointer 	exttt{fasilitas} (menunjuk elemen pada 	exttt{ListFasilitas}).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Rencana Desain \& Integrasi Binary Search Tree (BST)}
+Untuk memenuhi ketentuan struktur data hierarkis yang belum diintegrasikan pada Tahap 1, perencanaan integrasi BST dirancang sebagai berikut:
+\begin{enumerate}
+    \item \textbf{Struktur Node BST}:
+    Setiap simpul pada BST memiliki pointer 	exttt{left} dan 	exttt{right}, serta menyimpan informasi fasilitas atau pointer rujukan langsung (	exttt{adrFasilitas}) ke elemen di \textit{Child List}. Kunci pengurutan BST adalah 	exttt{idFasilitas}.
+    
+    \item \textbf{Sinkronisasi MLL dan BST}:
+    Saat prosedur 	exttt{insertFirstFasilitas} dijalankan pada MLL, prosedur 	exttt{insertBST} secara simultan menyisipkan simpul baru ke dalam pohon BST. Pencarian cepat (	exttt{searchBST}) digunakan saat pengecekan ID pada alokasi penugasan.
+    
+    \item \textbf{Pemanfaatan Traversal BST}:
+    Penerapan \textit{In-Order Traversal} (Kiri $\rightarrow$ Akar $\rightarrow$ Kanan) digunakan pada fitur pelaporan inventaris untuk mencetak seluruh fasilitas publik secara terurut alfabetis berdasarkan 	exttt{idFasilitas}.
+\end{enumerate}
+
+\subsection{Rencana Fitur \& Fungsi Utama Program}
+Tabel \ref{tab:fitur} merangkum rancangan fitur fungsional sistem beserta struktur data yang dilibatkan.
+
+\begin{table}[h!]
+\centering
+\caption{Rancangan Fitur Sistem dan Struktur Data Terkait}
+\label{tab:fitur}
+\small
+\begin{tabularx}{\textwidth}{c p{3.5cm} X p{3.5cm}}
+\toprule
+\textbf{No} & \textbf{Fitur / Modul} & \textbf{Deskripsi Fungsional} & \textbf{Struktur Data} \\
+\midrule
+1 & Tambah Petugas & Menambahkan petugas baru ke akhir list & MLL (Parent DLL) \\
+2 & Tambah Fasilitas & Menambahkan fasilitas baru ke awal list dan mendaftarkannya ke pohon BST & MLL (Child SLL) \& BST \\
+3 & Hubungkan Relasi & Membentuk relasi penugasan antara petugas dan fasilitas & MLL (Relasi SLL) \\
+4 & Pencarian Cepat & Memverifikasi dan mencari lokasi fasilitas dengan kompleksitas $\mathcal{O}(\log N)$ & BST (	exttt{SearchBST}) \\
+5 & Tampil Penugasan & Menampilkan relasi lengkap petugas dan fasilitas yang dikelola & MLL Traversal \\
+6 & Cetak Terurut & Mencetak katalog fasilitas terurut berdasarkan ID/Kategori & BST (\textit{In-Order}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Roadmap Pengembangan (Tahap 1 Menuju Tahap 2 / Final)}
+\begin{itemize}
+    \item \textbf{Capaian Tahap 1 (Saat Ini)}:
+    \begin{itemize}
+        \item[$\checkmark$] Analisis kebutuhan, perumusan relasi $N:M$, dan perancangan use case.
+        \item[$\\checkmark$] Implementasi kode basis data MLL (\	exttt{smartcity.h}, \	exttt{petugas.cpp}, \	exttt{fasilitas.cpp}, \	exttt{relasi.cpp}).
+        \item[$\\checkmark$] Implementasi antarmuka konsol/menu dasar (\	exttt{menu.cpp}, \	exttt{main.cpp}).
+    \end{itemize}
+    \item \textbf{Target Pengembangan Tahap 2 (Final)}:
+    \begin{itemize}
+        \item[$\square$] Pembuatan modul BST (	exttt{bst.h} dan 	exttt{bst.cpp}).
+        \item[$\square$] Integrasi fungsi 	exttt{insertBST}, 	exttt{searchBST}, dan 	exttt{inOrderBST} ke dalam alur program utama.
+        \item[$\square$] Implementasi fungsi penghapusan (\textit{delete}) pada Parent, Child, Relasi, dan penyesuaian simpul BST (\textit{cascading delete}).
+        \item[$\square$] Pengujian kasus batas (\textit{edge case testing}) dan penyusunan laporan final.
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\section*{LAMPIRAN: BUKTI PENDAMPINGAN TUBES}
+\addcontentsline{toc}{section}{LAMPIRAN: BUKTI PENDAMPINGAN TUBES}
+
+\subsection*{Lembar Log Konsultasi Tugas Besar}
+\begin{tabular}{ll}
+    \textbf{Hari, Tanggal} & : [Contoh: Kamis, 27 November 2026] \\
+    \textbf{Media Diskusi}  & : [Contoh: Lab Komputer / Discord / Google Meet] \\
+    \textbf{Nama Asisten}   & : [Nama Asisten Praktikum] \\
+\end{tabular}
+
+\vspace{0.5cm}
+\noindent\textbf{Poin-Poin Hasil Diskusi Bersama Asisten Praktikum:}
+\begin{enumerate}
+    \item Konsep studi kasus \textit{Smart City Public Facility Management System} dengan relasi Multi Linked List (MLL-02 Many-to-Many) telah disetujui.
+    \item Asisten praktikum mengingatkan adanya ketentuan implementasi struktur data hierarkis (\textit{Tree/BST}) pada tugas besar.
+    \item Disepakati bahwa pada Laporan Tahap 1, integrasi BST dicantumkan dalam bagian \textbf{Perencanaan Solusi} sebagai struktur indeks pencarian cepat dan pengurutan inventaris fasilitas, sedangkan implementasi kode program BST akan dirampungkan pada Tahap 2.
+    \item Alur menu dasar untuk pengisian data petugas, fasilitas, dan relasi penugasan telah diverifikasi.
+\end{enumerate}
+
+\vspace{0.8cm}
+\subsection*{Dokumentasi / Tangkapan Layar Pendampingan}
+\begin{figure}[h!]
+    \centering
+    \framebox[0.9\textwidth][c]{
+        \begin{minipage}[c][6cm]{0.85\textwidth}
+            \centering
+            \textit{[ Silakan tempelkan tangkapan layar (screenshot) bukti chat, log forum, atau foto sesi asistensi bersama asisten praktikum di sini ]}
+        \end{minipage}
+    }
+    \caption{Bukti Pendampingan dan Diskusi bersama Asisten Praktikum}
+    \label{fig:bukti_asistensi}
+\end{figure}
+
+\end{document}
