@@ -88,17 +88,40 @@ void showPetugasDariFasilitas(ListRelasi L, adrFasilitas F);
 void showPetugasBesertaFasilitas(ListPetugas LP, ListRelasi LR);
 void showFasilitasBesertaPetugas(ListFasilitas LF, ListRelasi LR);
 
+typedef struct elmBST *adrBST;
+
+struct elmBST {
+    adrFasilitas fasilitas;
+    adrBST left;
+    adrBST right;
+};
+
+struct TreeFasilitas {
+    adrBST root;
+};
+
+void createTree(TreeFasilitas &T);
+bool isEmptyTree(TreeFasilitas T);
+adrBST alokasiBST(adrFasilitas F);
+void insertBST(adrBST &root, adrBST node);
+adrFasilitas searchBST(adrBST root, string id);
+adrBST findMinBST(adrBST root);
+void deleteBST(adrBST &root, string id);
+void inOrderBST(adrBST root, int &no);
+void showAllFasilitasBST(TreeFasilitas T);
+
 string inputTeks(string label);
 int inputAngka(string label);
 string inputKondisi();
 void tampilMenu();
-void menuTambahData(ListPetugas &LP, ListFasilitas &LF);
+void menuTambahData(ListPetugas &LP, ListFasilitas &LF, TreeFasilitas &TF);
 void menuLihatData(ListPetugas LP, ListFasilitas LF);
-void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
+void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR, TreeFasilitas TF);
 void menuUbahData(ListPetugas &LP, ListFasilitas &LF);
 void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR);
 void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
-void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
-void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
+void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
+void menuBST(TreeFasilitas TF);
+void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 
 #endif

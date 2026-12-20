@@ -63,11 +63,12 @@ void tampilMenu() {
     cout << "5. Tugaskan Petugas ke Fasilitas" << endl;
     cout << "6. Tampilkan Relasi (Petugas <-> Fasilitas)" << endl;
     cout << "7. Hapus Data / Relasi" << endl;
+    cout << "8. Fitur BST Fasilitas (Cari Cepat & Cetak Terurut)" << endl;
     cout << "0. Keluar" << endl;
     cout << "=====================================================" << endl;
 }
 
-void menuTambahData(ListPetugas &LP, ListFasilitas &LF) {
+void menuTambahData(ListPetugas &LP, ListFasilitas &LF, TreeFasilitas &TF) {
     cout << "\n--- TAMBAH DATA ---" << endl;
     cout << "1. Petugas" << endl;
     cout << "2. Fasilitas Publik" << endl;
@@ -87,14 +88,16 @@ void menuTambahData(ListPetugas &LP, ListFasilitas &LF) {
     } else if (jenis == 2) {
         infotypeFasilitas x;
         x.idFasilitas = inputTeks("ID Fasilitas  : ");
-        if (findFasilitas(LF, x.idFasilitas) != NULL) {
+        if (searchBST(TF.root, x.idFasilitas) != NULL) {
             cout << "Gagal: ID fasilitas " << x.idFasilitas << " sudah dipakai." << endl;
         } else {
             x.nama    = inputTeks("Nama          : ");
             x.jenis   = inputTeks("Jenis         : ");
             x.lokasi  = inputTeks("Lokasi        : ");
             x.kondisi = inputKondisi();
-            insertFirstFasilitas(LF, alokasiFasilitas(x));
+            adrFasilitas F = alokasiFasilitas(x);
+            insertFirstFasilitas(LF, F);
+            insertBST(TF.root, alokasiBST(F));
             cout << "Fasilitas " << x.nama << " berhasil ditambahkan." << endl;
         }
     } else {
@@ -125,10 +128,10 @@ void menuLihatData(ListPetugas LP, ListFasilitas LF) {
     }
 }
 
-void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
+void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR, TreeFasilitas TF) {
     cout << "\n--- CARI DATA & CEK RELASI ---" << endl;
     cout << "1. Cari Petugas (berdasarkan ID)" << endl;
-    cout << "2. Cari Fasilitas (berdasarkan ID)" << endl;
+    cout << "2. Cari Fasilitas (berdasarkan ID via BST)" << endl;
     cout << "3. Cek Relasi Petugas dan Fasilitas" << endl;
     int pilihan = inputAngka("Pilih pencarian: ");
 
@@ -141,7 +144,7 @@ void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
             printInfoPetugas(P);
         }
     } else if (pilihan == 2) {
-        adrFasilitas F = findFasilitas(LF, inputTeks("ID Fasilitas  : "));
+        adrFasilitas F = searchBST(TF.root, inputTeks("ID Fasilitas  : "));
         if (F == NULL) {
             cout << "Fasilitas tidak ditemukan." << endl;
         } else {
@@ -332,7 +335,7 @@ void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
     }
 }
 
-void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
+void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF) {
     cout << "\n--- HAPUS DATA / RELASI ---" << endl;
     cout << "1. Hapus Relasi Penugasan" << endl;
     cout << "2. Hapus Petugas (beserta semua relasinya)" << endl;
@@ -396,6 +399,7 @@ void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
                 cout << "Gagal: fasilitas tidak ditemukan." << endl;
             } else {
                 string nama = F->info.nama;
+                deleteBST(TF.root, id);
                 int terhapus = deleteRelasiByFasilitas(LR, F);
                 deleteFasilitas(LF, id);
                 cout << "Berhasil: fasilitas " << nama << " dihapus ("
@@ -407,13 +411,39 @@ void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
     }
 }
 
-void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
+void menuBST(TreeFasilitas TF) {
+    cout << "\n--- FITUR BST FASILITAS ---" << endl;
+    cout << "1. Cari Cepat Fasilitas (Search BST)" << endl;
+    cout << "2. Cetak Semua Fasilitas Terurut ID (In-Order BST)" << endl;
+    int pilihan = inputAngka("Pilih fitur BST: ");
+
     if (pilihan == 1) {
-        menuTambahData(LP, LF);
+        if (isEmptyTree(TF)) {
+            cout << "(Belum ada data fasilitas)" << endl;
+        } else {
+            adrFasilitas F = searchBST(TF.root, inputTeks("ID Fasilitas  : "));
+            if (F == NULL) {
+                cout << "Fasilitas tidak ditemukan." << endl;
+            } else {
+                cout << "Ditemukan: ";
+                printInfoFasilitas(F);
+            }
+        }
+    } else if (pilihan == 2) {
+        cout << "\nDaftar Fasilitas Terurut berdasarkan ID (In-Order BST):" << endl;
+        showAllFasilitasBST(TF);
+    } else {
+        cout << "Pilihan tidak valid." << endl;
+    }
+}
+
+void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF) {
+    if (pilihan == 1) {
+        menuTambahData(LP, LF, TF);
     } else if (pilihan == 2) {
         menuLihatData(LP, LF);
     } else if (pilihan == 3) {
-        menuCariData(LP, LF, LR);
+        menuCariData(LP, LF, LR, TF);
     } else if (pilihan == 4) {
         menuUbahData(LP, LF);
     } else if (pilihan == 5) {
@@ -421,7 +451,9 @@ void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR)
     } else if (pilihan == 6) {
         menuTampilPenugasan(LP, LF, LR);
     } else if (pilihan == 7) {
-        menuHapusData(LP, LF, LR);
+        menuHapusData(LP, LF, LR, TF);
+    } else if (pilihan == 8) {
+        menuBST(TF);
     } else if (pilihan == 0) {
         cout << "Terima kasih, program selesai." << endl;
     } else {

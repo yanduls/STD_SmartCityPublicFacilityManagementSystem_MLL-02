@@ -4,16 +4,18 @@ int main() {
     ListPetugas LP;
     ListFasilitas LF;
     ListRelasi LR;
+    TreeFasilitas TF;
 
     createListPetugas(LP);
     createListFasilitas(LF);
     createListRelasi(LR);
+    createTree(TF);
 
     int pilihan;
     do {
         tampilMenu();
         pilihan = inputAngka("Pilih menu: ");
-        prosesMenu(pilihan, LP, LF, LR);
+        prosesMenu(pilihan, LP, LF, LR, TF);
     } while (pilihan != 0);
 
     return 0;

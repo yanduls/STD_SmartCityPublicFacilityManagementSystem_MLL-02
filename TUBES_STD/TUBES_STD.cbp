@@ -32,6 +32,7 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="bst.cpp" />
 		<Unit filename="fasilitas.cpp" />
 		<Unit filename="main.cpp" />
 		<Unit filename="menu.cpp" />
