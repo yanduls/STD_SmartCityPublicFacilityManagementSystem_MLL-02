@@ -82,8 +82,11 @@ bool deleteRelasi(ListRelasi &L, adrPetugas P, adrFasilitas F);
 int deleteRelasiByPetugas(ListRelasi &L, adrPetugas P);
 int deleteRelasiByFasilitas(ListRelasi &L, adrFasilitas F);
 int countFasilitasDariPetugas(ListRelasi L, adrPetugas P);
+int countPetugasDariFasilitas(ListRelasi L, adrFasilitas F);
 void showFasilitasDariPetugas(ListRelasi L, adrPetugas P);
+void showPetugasDariFasilitas(ListRelasi L, adrFasilitas F);
 void showPetugasBesertaFasilitas(ListPetugas LP, ListRelasi LR);
+void showFasilitasBesertaPetugas(ListFasilitas LF, ListRelasi LR);
 
 string inputTeks(string label);
 int inputAngka(string label);
@@ -93,7 +96,7 @@ void menuTambahData(ListPetugas &LP, ListFasilitas &LF);
 void menuLihatData(ListPetugas LP, ListFasilitas LF);
 void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
 void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR);
-void menuTampilPenugasan(ListPetugas LP, ListRelasi LR);
+void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
 void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR);
 

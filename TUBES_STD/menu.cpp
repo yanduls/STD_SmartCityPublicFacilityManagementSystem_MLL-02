@@ -60,7 +60,7 @@ void tampilMenu() {
     cout << "2. Lihat Semua Data (Petugas / Fasilitas)" << endl;
     cout << "3. Cari Data & Cek Relasi" << endl;
     cout << "4. Tugaskan Petugas ke Fasilitas" << endl;
-    cout << "5. Tampilkan Petugas beserta Fasilitasnya" << endl;
+    cout << "5. Tampilkan Relasi (Petugas <-> Fasilitas)" << endl;
     cout << "6. Hapus Data / Relasi" << endl;
     cout << "0. Keluar" << endl;
     cout << "=====================================================" << endl;
@@ -195,9 +195,51 @@ void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR) {
     }
 }
 
-void menuTampilPenugasan(ListPetugas LP, ListRelasi LR) {
-    cout << "\n--- PETUGAS BESERTA FASILITAS YANG DITANGANI ---" << endl;
-    showPetugasBesertaFasilitas(LP, LR);
+void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
+    cout << "\n--- TAMPILKAN RELASI PENUGASAN ---" << endl;
+    cout << "1. Semua Petugas beserta Fasilitasnya" << endl;
+    cout << "2. Semua Fasilitas beserta Petugasnya" << endl;
+    cout << "3. Fasilitas yang Ditangani Satu Petugas" << endl;
+    cout << "4. Petugas yang Menangani Satu Fasilitas" << endl;
+    int pilihan = inputAngka("Pilih tampilan: ");
+
+    if (pilihan == 1) {
+        cout << "\n--- PETUGAS BESERTA FASILITAS YANG DITANGANI ---" << endl;
+        showPetugasBesertaFasilitas(LP, LR);
+    } else if (pilihan == 2) {
+        cout << "\n--- FASILITAS BESERTA PETUGAS YANG MENANGANI ---" << endl;
+        showFasilitasBesertaPetugas(LF, LR);
+    } else if (pilihan == 3) {
+        if (isEmptyPetugas(LP)) {
+            cout << "(Belum ada data petugas)" << endl;
+        } else {
+            adrPetugas P = findPetugas(LP, inputTeks("ID Petugas    : "));
+            if (P == NULL) {
+                cout << "Petugas tidak ditemukan." << endl;
+            } else {
+                cout << "- ";
+                printInfoPetugas(P);
+                cout << "  Menangani " << countFasilitasDariPetugas(LR, P) << " fasilitas:" << endl;
+                showFasilitasDariPetugas(LR, P);
+            }
+        }
+    } else if (pilihan == 4) {
+        if (isEmptyFasilitas(LF)) {
+            cout << "(Belum ada data fasilitas)" << endl;
+        } else {
+            adrFasilitas F = findFasilitas(LF, inputTeks("ID Fasilitas  : "));
+            if (F == NULL) {
+                cout << "Fasilitas tidak ditemukan." << endl;
+            } else {
+                cout << "- ";
+                printInfoFasilitas(F);
+                cout << "  Ditangani oleh " << countPetugasDariFasilitas(LR, F) << " petugas:" << endl;
+                showPetugasDariFasilitas(LR, F);
+            }
+        }
+    } else {
+        cout << "Pilihan tidak valid." << endl;
+    }
 }
 
 void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR) {
@@ -285,7 +327,7 @@ void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR)
     } else if (pilihan == 4) {
         menuPenugasan(LP, LF, LR);
     } else if (pilihan == 5) {
-        menuTampilPenugasan(LP, LR);
+        menuTampilPenugasan(LP, LF, LR);
     } else if (pilihan == 6) {
         menuHapusData(LP, LF, LR);
     } else if (pilihan == 0) {
