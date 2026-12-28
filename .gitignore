@@ -1,0 +1,7 @@
+TUBES_STD/bin/
+TUBES_STD/obj/
+TUBES_STD/*.depend
+TUBES_STD/*.layout
+*.o
+*.exe
+/smartcity

@@ -71,3 +71,89 @@ void showAllFasilitas(ListFasilitas L) {
         }
     }
 }
+
+void destroyFasilitas(ListFasilitas &L) {
+    adrFasilitas P = L.first;
+    while (P != NULL) {
+        adrFasilitas next = P->next;
+        delete P;
+        P = next;
+    }
+    L.first = NULL;
+}
+
+void cariFasilitasByNama(ListFasilitas L, string kataKunci) {
+    string kunci = keHurufKecil(kataKunci);
+    int no = 1;
+    int ketemu = 0;
+    adrFasilitas P = L.first;
+    while (P != NULL) {
+        if (keHurufKecil(P->info.nama).find(kunci) != string::npos) {
+            cout << no << ". ";
+            printInfoFasilitas(P);
+            no++;
+            ketemu++;
+        }
+        P = P->next;
+    }
+    if (ketemu == 0) {
+        cout << "Tidak ada fasilitas yang namanya mengandung '" << kataKunci << "'." << endl;
+    }
+}
+
+void filterFasilitasByJenis(ListFasilitas L, string kataKunci) {
+    string kunci = keHurufKecil(kataKunci);
+    int no = 1;
+    int ketemu = 0;
+    adrFasilitas P = L.first;
+    while (P != NULL) {
+        if (keHurufKecil(P->info.jenis).find(kunci) != string::npos) {
+            cout << no << ". ";
+            printInfoFasilitas(P);
+            no++;
+            ketemu++;
+        }
+        P = P->next;
+    }
+    if (ketemu == 0) {
+        cout << "Tidak ada fasilitas dengan jenis mengandung '" << kataKunci << "'." << endl;
+    }
+}
+
+void filterFasilitasByLokasi(ListFasilitas L, string kataKunci) {
+    string kunci = keHurufKecil(kataKunci);
+    int no = 1;
+    int ketemu = 0;
+    adrFasilitas P = L.first;
+    while (P != NULL) {
+        if (keHurufKecil(P->info.lokasi).find(kunci) != string::npos) {
+            cout << no << ". ";
+            printInfoFasilitas(P);
+            no++;
+            ketemu++;
+        }
+        P = P->next;
+    }
+    if (ketemu == 0) {
+        cout << "Tidak ada fasilitas di lokasi mengandung '" << kataKunci << "'." << endl;
+    }
+}
+
+void filterFasilitasByKondisi(ListFasilitas L, string kondisi) {
+    string kunci = keHurufKecil(kondisi);
+    int no = 1;
+    int ketemu = 0;
+    adrFasilitas P = L.first;
+    while (P != NULL) {
+        if (keHurufKecil(P->info.kondisi) == kunci) {
+            cout << no << ". ";
+            printInfoFasilitas(P);
+            no++;
+            ketemu++;
+        }
+        P = P->next;
+    }
+    if (ketemu == 0) {
+        cout << "Tidak ada fasilitas dengan kondisi '" << kondisi << "'." << endl;
+    }
+}

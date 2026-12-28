@@ -32,6 +32,8 @@ adrPetugas findPetugas(ListPetugas L, string id);
 bool deletePetugas(ListPetugas &L, string id);
 void printInfoPetugas(adrPetugas P);
 void showAllPetugas(ListPetugas L);
+void destroyPetugas(ListPetugas &L);
+void cariPetugasByNama(ListPetugas L, string kataKunci);
 
 typedef struct elmFasilitas *adrFasilitas;
 
@@ -60,6 +62,11 @@ adrFasilitas findFasilitas(ListFasilitas L, string id);
 bool deleteFasilitas(ListFasilitas &L, string id);
 void printInfoFasilitas(adrFasilitas P);
 void showAllFasilitas(ListFasilitas L);
+void destroyFasilitas(ListFasilitas &L);
+void cariFasilitasByNama(ListFasilitas L, string kataKunci);
+void filterFasilitasByJenis(ListFasilitas L, string kataKunci);
+void filterFasilitasByLokasi(ListFasilitas L, string kataKunci);
+void filterFasilitasByKondisi(ListFasilitas L, string kondisi);
 
 typedef struct elmRelasi *adrRelasi;
 
@@ -87,6 +94,7 @@ void showFasilitasDariPetugas(ListRelasi L, adrPetugas P);
 void showPetugasDariFasilitas(ListRelasi L, adrFasilitas F);
 void showPetugasBesertaFasilitas(ListPetugas LP, ListRelasi LR);
 void showFasilitasBesertaPetugas(ListFasilitas LF, ListRelasi LR);
+void destroyRelasi(ListRelasi &L);
 
 typedef struct elmBST *adrBST;
 
@@ -109,19 +117,31 @@ adrBST findMinBST(adrBST root);
 void deleteBST(adrBST &root, string id);
 void inOrderBST(adrBST root, int &no);
 void showAllFasilitasBST(TreeFasilitas T);
+void destroyTree(adrBST &root);
+
+string keHurufKecil(string s);
+void showStatistik(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
+void showBebanKerjaPetugas(ListPetugas LP, ListRelasi LR);
+void showPetugasTanpaTugas(ListPetugas LP, ListRelasi LR);
+void showFasilitasBelumDitangani(ListFasilitas LF, ListRelasi LR);
+bool simpanData(ListPetugas LP, ListFasilitas LF, ListRelasi LR, string namaFile);
+bool muatData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF, string namaFile);
 
 string inputTeks(string label);
 int inputAngka(string label);
 string inputKondisi();
+bool konfirmasi(string pesan);
 void tampilMenu();
 void menuTambahData(ListPetugas &LP, ListFasilitas &LF, TreeFasilitas &TF);
 void menuLihatData(ListPetugas LP, ListFasilitas LF);
 void menuCariData(ListPetugas LP, ListFasilitas LF, ListRelasi LR, TreeFasilitas TF);
-void menuUbahData(ListPetugas &LP, ListFasilitas &LF);
-void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR);
-void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
+void menuUbahData(ListPetugas &LP, ListFasilitas &LF, TreeFasilitas TF);
+void menuPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi &LR, TreeFasilitas TF);
+void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR, TreeFasilitas TF);
 void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 void menuBST(TreeFasilitas TF);
+void menuStatistik(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
+void menuSimpanMuat(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 
 #endif

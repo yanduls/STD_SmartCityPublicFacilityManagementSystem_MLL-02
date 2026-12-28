@@ -187,3 +187,13 @@ void showFasilitasBesertaPetugas(ListFasilitas LF, ListRelasi LR) {
         }
     }
 }
+
+void destroyRelasi(ListRelasi &L) {
+    adrRelasi R = L.first;
+    while (R != NULL) {
+        adrRelasi next = R->next;
+        delete R;
+        R = next;
+    }
+    L.first = NULL;
+}

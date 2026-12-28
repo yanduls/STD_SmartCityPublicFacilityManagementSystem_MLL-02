@@ -15,8 +15,17 @@ int main() {
     do {
         tampilMenu();
         pilihan = inputAngka("Pilih menu: ");
+        if (!cin) {
+            cout << "\nMasukan berakhir. Program selesai." << endl;
+            break;
+        }
         prosesMenu(pilihan, LP, LF, LR, TF);
     } while (pilihan != 0);
+
+    destroyRelasi(LR);
+    destroyTree(TF.root);
+    destroyFasilitas(LF);
+    destroyPetugas(LP);
 
     return 0;
 }

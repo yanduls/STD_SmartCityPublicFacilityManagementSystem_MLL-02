@@ -93,3 +93,12 @@ void showAllFasilitasBST(TreeFasilitas T) {
         inOrderBST(T.root, no);
     }
 }
+
+void destroyTree(adrBST &root) {
+    if (root != NULL) {
+        destroyTree(root->left);
+        destroyTree(root->right);
+        delete root;
+        root = NULL;
+    }
+}

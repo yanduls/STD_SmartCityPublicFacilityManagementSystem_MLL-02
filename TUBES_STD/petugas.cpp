@@ -79,3 +79,33 @@ void showAllPetugas(ListPetugas L) {
         }
     }
 }
+
+void destroyPetugas(ListPetugas &L) {
+    adrPetugas P = L.first;
+    while (P != NULL) {
+        adrPetugas next = P->next;
+        delete P;
+        P = next;
+    }
+    L.first = NULL;
+    L.last = NULL;
+}
+
+void cariPetugasByNama(ListPetugas L, string kataKunci) {
+    string kunci = keHurufKecil(kataKunci);
+    int no = 1;
+    int ketemu = 0;
+    adrPetugas P = L.first;
+    while (P != NULL) {
+        if (keHurufKecil(P->info.nama).find(kunci) != string::npos) {
+            cout << no << ". ";
+            printInfoPetugas(P);
+            no++;
+            ketemu++;
+        }
+        P = P->next;
+    }
+    if (ketemu == 0) {
+        cout << "Tidak ada petugas yang namanya mengandung '" << kataKunci << "'." << endl;
+    }
+}

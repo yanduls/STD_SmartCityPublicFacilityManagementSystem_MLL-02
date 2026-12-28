@@ -34,6 +34,7 @@
 		</Compiler>
 		<Unit filename="bst.cpp" />
 		<Unit filename="fasilitas.cpp" />
+		<Unit filename="laporan.cpp" />
 		<Unit filename="main.cpp" />
 		<Unit filename="menu.cpp" />
 		<Unit filename="petugas.cpp" />
