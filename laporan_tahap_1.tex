@@ -204,7 +204,7 @@ Seluruh komponen sistem telah diimplementasikan dan diuji:
     \item[$\checkmark$] Integrasi BST ke seluruh operasi pencarian dan validasi fasilitas pada menu.
     \item[$\checkmark$] Implementasi penghapusan pada Parent, Child, Relasi, dan BST (\textit{cascading delete}) disertai konfirmasi.
     \item[$\checkmark$] Fitur laporan/statistik, filter pencarian, serta penyediaan data dummy (\texttt{laporan.cpp}).
-    \item[$\checkmark$] Manajemen memori: seluruh node dibebaskan saat program berakhir.
+    \item[$\checkmark$] Validasi masukan untuk ID, teks, dan pilihan menu.
     \item[$\checkmark$] Pengujian kasus batas (\textit{edge case testing}) dan penyusunan laporan.
 \end{itemize}
 
@@ -218,7 +218,7 @@ Program terdiri atas modul-modul terpisah yang saling terhubung:
     \item \texttt{relasi.cpp} mengelola relasi penugasan $N:M$ beserta operasi \textit{cascading delete}.
     \item \texttt{bst.cpp} mengelola pohon indeks fasilitas berbasis pointer ke node Child List.
     \item \texttt{laporan.cpp} menyediakan statistik, beban kerja, filter, dan data dummy.
-    \item \texttt{menu.cpp} menangani antarmuka konsol dan validasi masukan; \texttt{main.cpp} mengatur alur utama dan pembersihan memori.
+    \item \texttt{menu.cpp} menangani antarmuka konsol dan validasi masukan; \texttt{main.cpp} mengatur alur utama.
 \end{itemize}
 
 \subsection{Pengujian Fungsional}
@@ -247,7 +247,7 @@ Pengujian dilakukan dengan memasukkan skenario masukan secara berurutan melalui 
 \end{table}
 
 \section{BAB V: KESIMPULAN}
-Sistem berhasil mengimplementasikan Multi Linked List untuk relasi Many-to-Many petugas--fasilitas yang terintegrasi dengan Binary Search Tree sebagai indeks pencarian dan pengurutan fasilitas. Seluruh operasi utama, mulai dari penambahan, pencarian, pengubahan, penugasan, penghapusan berantai, laporan statistik, hingga penyediaan data dummy, telah berfungsi dengan validasi masukan dan pembersihan memori yang memadai.
+Sistem berhasil mengimplementasikan Multi Linked List untuk relasi Many-to-Many petugas--fasilitas yang terintegrasi dengan Binary Search Tree sebagai indeks pencarian dan pengurutan fasilitas. Seluruh operasi utama, mulai dari penambahan, pencarian, pengubahan, penugasan, penghapusan berantai, laporan statistik, hingga penyediaan data dummy, telah berfungsi dengan validasi masukan yang memadai.
 
 Adapun batasan yang masih dapat dikembangkan antara lain: BST belum bersifat \textit{self-balancing} sehingga penurunan performa dapat terjadi pada urutan ID yang terurut dan sistem belum menyediakan antarmuka grafis.
 

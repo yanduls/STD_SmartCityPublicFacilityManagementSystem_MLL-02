@@ -56,7 +56,7 @@ bool deletePetugas(ListPetugas &L, string id) {
         P->next->prev = P->prev;
     }
 
-    delete P;
+    P = NULL;
     return true;
 }
 
@@ -83,9 +83,7 @@ void showAllPetugas(ListPetugas L) {
 void destroyPetugas(ListPetugas &L) {
     adrPetugas P = L.first;
     while (P != NULL) {
-        adrPetugas next = P->next;
-        delete P;
-        P = next;
+        P = P->next;
     }
     L.first = NULL;
     L.last = NULL;

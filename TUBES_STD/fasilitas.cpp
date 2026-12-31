@@ -47,7 +47,7 @@ bool deleteFasilitas(ListFasilitas &L, string id) {
         prev->next = P->next;
     }
 
-    delete P;
+    P = NULL;
     return true;
 }
 
@@ -75,9 +75,7 @@ void showAllFasilitas(ListFasilitas L) {
 void destroyFasilitas(ListFasilitas &L) {
     adrFasilitas P = L.first;
     while (P != NULL) {
-        adrFasilitas next = P->next;
-        delete P;
-        P = next;
+        P = P->next;
     }
     L.first = NULL;
 }

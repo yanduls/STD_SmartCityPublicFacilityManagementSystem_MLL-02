@@ -57,16 +57,11 @@ void deleteBST(adrBST &root, string id) {
         deleteBST(root->right, id);
     } else {
         if (root->left == NULL && root->right == NULL) {
-            delete root;
             root = NULL;
         } else if (root->left == NULL) {
-            adrBST hapus = root;
             root = root->right;
-            delete hapus;
         } else if (root->right == NULL) {
-            adrBST hapus = root;
             root = root->left;
-            delete hapus;
         } else {
             adrBST minNode = findMinBST(root->right);
             root->fasilitas = minNode->fasilitas;
@@ -98,7 +93,6 @@ void destroyTree(adrBST &root) {
     if (root != NULL) {
         destroyTree(root->left);
         destroyTree(root->right);
-        delete root;
         root = NULL;
     }
 }
