@@ -87,7 +87,7 @@ Batasan masalah pada sistem ini adalah sebagai berikut:
     \item Manajemen data entitas Fasilitas Publik (\textit{Child}).
     \item Manajemen Relasi Penugasan antar-entitas dengan kardinalitas \textit{Many-to-Many} ($N:M$).
     \item Implementasi struktur data pendukung berupa \textit{Binary Search Tree} (BST) untuk optimasi pencarian dan pengurutan data fasilitas.
-    \item Fitur laporan/statistik, pencarian dan filter lanjutan, serta simpan/muat data ke file teks.
+    \item Fitur laporan/statistik, pencarian dan filter lanjutan, serta penyediaan data dummy untuk demonstrasi.
 \end{enumerate}
 
 \section{BAB II: ANALISIS MASALAH}
@@ -189,7 +189,7 @@ Tabel \ref{tab:fitur} merangkum fitur fungsional sistem beserta struktur data ya
 6 & Cetak Terurut & Mencetak katalog fasilitas terurut berdasarkan ID & BST (\textit{In-Order}) \\
 7 & Filter \& Cari Nama & Mencari petugas/fasilitas berdasarkan nama serta memfilter berdasarkan jenis, lokasi, dan kondisi & MLL Traversal \\
 8 & Laporan \& Statistik & Menampilkan ringkasan data, beban kerja petugas, petugas tanpa tugas, dan fasilitas belum ditangani & MLL Traversal \\
-9 & Simpan / Muat Data & Menyimpan dan memuat kembali petugas, fasilitas, dan relasi dari file teks & MLL \& BST \\
+9 & Muat Data Dummy & Mengisi 5 petugas, 10 fasilitas publik, dan 11 relasi penugasan sebagai data contoh & MLL \& BST \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -203,7 +203,7 @@ Seluruh komponen sistem telah diimplementasikan dan diuji:
     \item[$\checkmark$] Implementasi BST pada \texttt{bst.cpp}: \texttt{insertBST}, \texttt{searchBST}, \texttt{findMinBST}, \texttt{deleteBST}, \texttt{inOrderBST}, dan \texttt{destroyTree}.
     \item[$\checkmark$] Integrasi BST ke seluruh operasi pencarian dan validasi fasilitas pada menu.
     \item[$\checkmark$] Implementasi penghapusan pada Parent, Child, Relasi, dan BST (\textit{cascading delete}) disertai konfirmasi.
-    \item[$\checkmark$] Fitur laporan/statistik, filter pencarian, serta simpan/muat data (\texttt{laporan.cpp}).
+    \item[$\checkmark$] Fitur laporan/statistik, filter pencarian, serta penyediaan data dummy (\texttt{laporan.cpp}).
     \item[$\checkmark$] Manajemen memori: seluruh node dibebaskan saat program berakhir.
     \item[$\checkmark$] Pengujian kasus batas (\textit{edge case testing}) dan penyusunan laporan.
 \end{itemize}
@@ -217,7 +217,7 @@ Program terdiri atas modul-modul terpisah yang saling terhubung:
     \item \texttt{petugas.cpp} dan \texttt{fasilitas.cpp} mengimplementasikan operasi daftar masing-masing entitas.
     \item \texttt{relasi.cpp} mengelola relasi penugasan $N:M$ beserta operasi \textit{cascading delete}.
     \item \texttt{bst.cpp} mengelola pohon indeks fasilitas berbasis pointer ke node Child List.
-    \item \texttt{laporan.cpp} menyediakan statistik, beban kerja, filter, dan simpan/muat data.
+    \item \texttt{laporan.cpp} menyediakan statistik, beban kerja, filter, dan data dummy.
     \item \texttt{menu.cpp} menangani antarmuka konsol dan validasi masukan; \texttt{main.cpp} mengatur alur utama dan pembersihan memori.
 \end{itemize}
 
@@ -240,16 +240,16 @@ Pengujian dilakukan dengan memasukkan skenario masukan secara berurutan melalui 
 5 & Filter fasilitas berdasarkan jenis, lokasi, kondisi & Hanya fasilitas sesuai kriteria yang tampil & Berhasil \\
 6 & Laporan statistik dan beban kerja petugas & Ringkasan benar dan petugas terurut dari beban terbanyak & Berhasil \\
 7 & Hapus petugas/fasilitas dengan konfirmasi & Relasi dan node BST terkait ikut terhapus; jawaban n membatalkan & Berhasil \\
-8 & Simpan lalu muat kembali data dari file & Jumlah petugas, fasilitas, relasi, dan BST kembali sesuai & Berhasil \\
+8 & Muat data dummy (5 petugas, 10 fasilitas) & Data dummy, relasi, dan indeks BST terisi sesuai & Berhasil \\
 9 & Masukan kosong/spasi dan akhir berkas (EOF) & Ditolak sebagai input tidak valid; program keluar dengan aman tanpa loop & Berhasil \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{BAB V: KESIMPULAN}
-Sistem berhasil mengimplementasikan Multi Linked List untuk relasi Many-to-Many petugas--fasilitas yang terintegrasi dengan Binary Search Tree sebagai indeks pencarian dan pengurutan fasilitas. Seluruh operasi utama, mulai dari penambahan, pencarian, pengubahan, penugasan, penghapusan berantai, laporan statistik, hingga simpan/muat data, telah berfungsi dengan validasi masukan dan pembersihan memori yang memadai.
+Sistem berhasil mengimplementasikan Multi Linked List untuk relasi Many-to-Many petugas--fasilitas yang terintegrasi dengan Binary Search Tree sebagai indeks pencarian dan pengurutan fasilitas. Seluruh operasi utama, mulai dari penambahan, pencarian, pengubahan, penugasan, penghapusan berantai, laporan statistik, hingga penyediaan data dummy, telah berfungsi dengan validasi masukan dan pembersihan memori yang memadai.
 
-Adapun batasan yang masih dapat dikembangkan antara lain: BST belum bersifat \textit{self-balancing} sehingga penurunan performa dapat terjadi pada urutan ID yang terurut, format file menggunakan pemisah \texttt{|} sehingga nilai field tidak boleh memuat karakter tersebut, dan sistem belum menyediakan antarmuka grafis.
+Adapun batasan yang masih dapat dikembangkan antara lain: BST belum bersifat \textit{self-balancing} sehingga penurunan performa dapat terjadi pada urutan ID yang terurut dan sistem belum menyediakan antarmuka grafis.
 
 \newpage
 \section*{LAMPIRAN: BUKTI PENDAMPINGAN TUBES}

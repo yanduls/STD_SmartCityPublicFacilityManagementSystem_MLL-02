@@ -18,7 +18,7 @@ Aplikasi berbasis konsol (C++) untuk mengelola data fasilitas publik kota, petug
 7. **Hapus Data / Relasi**: Menghapus relasi penugasan tertentu, menghapus petugas beserta relasinya, atau menghapus fasilitas beserta relasi dan node BST terkait (*cascading delete*) dengan konfirmasi sebelum penghapusan.
 8. **Fitur BST Fasilitas**: Pencarian cepat fasilitas berdasarkan ID (`searchBST`) dan cetak daftar fasilitas terurut ID (*In-Order Traversal*).
 9. **Laporan & Statistik**: Ringkasan jumlah petugas/fasilitas/relasi, jumlah fasilitas per kondisi dan per jenis, beban kerja petugas terurut, daftar petugas tanpa tugas, serta daftar fasilitas belum ditangani.
-10. **Simpan / Muat Data ke File**: Menyimpan seluruh data petugas, fasilitas, dan relasi ke file teks, lalu memuatnya kembali untuk melanjutkan pekerjaan.
+10. **Muat Data Dummy**: Menyediakan data contoh berisi 5 petugas, 10 fasilitas publik, dan 11 relasi penugasan untuk pengujian/demonstrasi.
 11. **Manajemen Memori & Validasi Input**: Seluruh node MLL dan BST dibebaskan saat program keluar; input divalidasi terhadap string kosong/whitespace, angka tidak valid, dan kondisi EOF.
 
 ## Struktur File
@@ -43,18 +43,9 @@ STD_SmartCityPublicFacilityManagementSystem_MLL-02/
 - `fasilitas.cpp`: Operasi *Singly Linked List* untuk `ListFasilitas`, pencarian/filter, dan dealokasi.
 - `relasi.cpp`: Operasi relasi N:M, traversal dua arah, dan *cascading delete*.
 - `bst.cpp`: Operasi *Binary Search Tree* (`insertBST`, `searchBST`, `findMinBST`, `deleteBST`, `inOrderBST`, `destroyTree`).
-- `laporan.cpp`: Statistik, beban kerja, daftar belum ditangani, serta simpan/muat data ke file.
+- `laporan.cpp`: Statistik, beban kerja, daftar belum ditangani, dan penyediaan data dummy.
 - `menu.cpp`: Validasi input dan antarmuka menu konsol.
 - `main.cpp`: Inisialisasi list/tree, perulangan menu utama, dan pembersihan memori saat keluar.
-
-## Format File Data
-File hasil simpan berupa teks dengan pemisah `|`:
-```text
-P|<idPetugas>|<nama>|<divisi>
-F|<idFasilitas>|<nama>|<jenis>|<lokasi>|<kondisi>
-R|<idPetugas>|<idFasilitas>
-```
-Nilai pada field tidak boleh mengandung karakter `|`.
 
 ## Cara Menjalankan
 ### Menggunakan Code::Blocks

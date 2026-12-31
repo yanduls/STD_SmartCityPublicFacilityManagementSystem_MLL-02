@@ -124,8 +124,7 @@ void showStatistik(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
 void showBebanKerjaPetugas(ListPetugas LP, ListRelasi LR);
 void showPetugasTanpaTugas(ListPetugas LP, ListRelasi LR);
 void showFasilitasBelumDitangani(ListFasilitas LF, ListRelasi LR);
-bool simpanData(ListPetugas LP, ListFasilitas LF, ListRelasi LR, string namaFile);
-bool muatData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF, string namaFile);
+void isiDataDummy(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 
 string inputTeks(string label);
 int inputAngka(string label);
@@ -141,7 +140,7 @@ void menuTampilPenugasan(ListPetugas LP, ListFasilitas LF, ListRelasi LR, TreeFa
 void menuHapusData(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 void menuBST(TreeFasilitas TF);
 void menuStatistik(ListPetugas LP, ListFasilitas LF, ListRelasi LR);
-void menuSimpanMuat(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
+void menuDataDummy(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF);
 
 #endif

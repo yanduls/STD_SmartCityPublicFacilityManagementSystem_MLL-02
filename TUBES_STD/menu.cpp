@@ -1,12 +1,24 @@
 #include "smartcity.h"
 
+string bacaBaris() {
+    string s = "";
+    char c;
+    while (cin.get(c)) {
+        if (c == '\n') {
+            break;
+        }
+        if (c != '\r') {
+            s += c;
+        }
+    }
+    return s;
+}
+
 string inputTeks(string label) {
     string s;
     while (true) {
         cout << label;
-        if (!getline(cin, s)) {
-            return "";
-        }
+        s = bacaBaris();
         bool adaIsi = false;
         for (int i = 0; i < (int)s.length(); i++) {
             if (s[i] != ' ' && s[i] != '\t' && s[i] != '\r') {
@@ -24,9 +36,7 @@ string inputTeks(string label) {
 int inputAngka(string label) {
     string s;
     cout << label;
-    if (!getline(cin, s)) {
-        return -1;
-    }
+    s = bacaBaris();
 
     int awal = 0;
     while (awal < (int)s.length() && (s[awal] == ' ' || s[awal] == '\t')) {
@@ -61,9 +71,6 @@ string inputKondisi() {
     while (kondisi == "") {
         cout << "Kondisi (1. Baik  2. Rusak Ringan  3. Rusak Berat)" << endl;
         int k = inputAngka("Pilih kondisi : ");
-        if (!cin) {
-            return "";
-        }
         if (k == 1) {
             kondisi = "Baik";
         } else if (k == 2) {
@@ -81,9 +88,7 @@ bool konfirmasi(string pesan) {
     string jawaban;
     while (true) {
         cout << pesan << " (y/n): ";
-        if (!getline(cin, jawaban)) {
-            return false;
-        }
+        jawaban = bacaBaris();
         if (jawaban == "y" || jawaban == "Y") {
             return true;
         }
@@ -107,7 +112,7 @@ void tampilMenu() {
     cout << "7. Hapus Data / Relasi" << endl;
     cout << "8. Fitur BST Fasilitas (Cari Cepat & Cetak Terurut)" << endl;
     cout << "9. Laporan & Statistik" << endl;
-    cout << "10. Simpan / Muat Data ke File" << endl;
+    cout << "10. Muat Data Dummy (Contoh 10 Fasilitas)" << endl;
     cout << "0. Keluar" << endl;
     cout << "=====================================================" << endl;
 }
@@ -597,35 +602,16 @@ void menuStatistik(ListPetugas LP, ListFasilitas LF, ListRelasi LR) {
     }
 }
 
-void menuSimpanMuat(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF) {
-    cout << "\n--- SIMPAN / MUAT DATA ---" << endl;
-    cout << "1. Simpan Data ke File" << endl;
-    cout << "2. Muat Data dari File" << endl;
-    int pilihan = inputAngka("Pilih aksi: ");
-
-    if (pilihan == 1) {
-        string namaFile = inputTeks("Nama file     : ");
-        if (namaFile == "") {
-            cout << "Input berakhir. Aksi dibatalkan." << endl;
+void menuDataDummy(ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF) {
+    cout << "\n--- MUAT DATA DUMMY ---" << endl;
+    if (!isEmptyPetugas(LP) || !isEmptyFasilitas(LF) || !isEmptyRelasi(LR)) {
+        if (!konfirmasi("Data yang ada akan diganti dengan data dummy. Lanjutkan?")) {
+            cout << "Pemuatan data dummy dibatalkan." << endl;
             return;
         }
-        if (simpanData(LP, LF, LR, namaFile)) {
-            cout << "Berhasil menyimpan data ke '" << namaFile << "'." << endl;
-        } else {
-            cout << "Gagal menyimpan data ke '" << namaFile << "'." << endl;
-        }
-    } else if (pilihan == 2) {
-        string namaFile = inputTeks("Nama file     : ");
-        if (namaFile == "") {
-            cout << "Input berakhir. Aksi dibatalkan." << endl;
-            return;
-        }
-        if (!muatData(LP, LF, LR, TF, namaFile)) {
-            cout << "Gagal memuat: file '" << namaFile << "' tidak ditemukan." << endl;
-        }
-    } else {
-        cout << "Pilihan tidak valid." << endl;
     }
+    isiDataDummy(LP, LF, LR, TF);
+    cout << "Berhasil memuat data dummy: 5 petugas, 10 fasilitas, dan 11 relasi penugasan." << endl;
 }
 
 void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR, TreeFasilitas &TF) {
@@ -648,7 +634,7 @@ void prosesMenu(int pilihan, ListPetugas &LP, ListFasilitas &LF, ListRelasi &LR,
     } else if (pilihan == 9) {
         menuStatistik(LP, LF, LR);
     } else if (pilihan == 10) {
-        menuSimpanMuat(LP, LF, LR, TF);
+        menuDataDummy(LP, LF, LR, TF);
     } else if (pilihan == 0) {
         cout << "Terima kasih, program selesai." << endl;
     } else {
